@@ -21,3 +21,4 @@ dependencies:
   - ipykernel
   - pip:
       - ibm_db
+      - oracledb
