@@ -1,0 +1,18 @@
+python:
+  default: "3.11"
+  policy: Pin the Python minor version in each environment definition.
+manager:
+  primary: conda
+  optional: uv
+  rule: Do not let Conda and uv manage dependencies in the same environment.
+locks:
+  by_platform: true
+  production_requires_reviewed_lock: true
+offline:
+  commit_binary_packages: false
+  artifact_storage: approved internal artifact or file repository
+  test_on_target_os: true
+security:
+  commit_secrets: false
+  commit_private_data: false
+  dependency_changes_require_review: true
