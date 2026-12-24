@@ -1,0 +1,20 @@
+name: env_risk
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - statsmodels
+  - arch
+  - scikit-learn
+  - optbinning
+  - scorecardpy
+  - lifelines
+  - matplotlib
+  - seaborn
+  - plotnine
+  - plotly
+  - jupyterlab
+  - ipykernel
