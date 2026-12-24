@@ -40,6 +40,7 @@ If no compatible wheel exists, build it in a controlled environment matching the
 ## Database and GPU dependencies
 
 - DB2: verify the `ibm_db` package, DB2 client/runtime libraries, architecture and required environment variables on the destination server.
+- Oracle: include the `oracledb` wheel and its dependencies in the pip wheelhouse. Thin mode does not require Oracle Client for supported features. If the application uses Thick mode, Oracle Client / Instant Client is a separate external binary prerequisite: transfer and install the matching client on the target server, configure its library path as required, and test `oracledb.init_oracle_client()` on that server. The client is not supplied by the Python wheel.
 - SQL Server: `pyodbc` is the Python binding, not the Microsoft ODBC driver. Install and validate the correct ODBC driver separately.
 - GPU: NVIDIA driver is installed at machine level. Select PyTorch/CUDA runtime packages for the exact OS, Python and driver combination. Keep CPU and GPU locks separate if both are deployed.
 
@@ -48,8 +49,9 @@ If no compatible wheel exists, build it in a controlled environment matching the
 - [ ] Target OS and architecture are recorded.
 - [ ] Python version and package builds are pinned.
 - [ ] All Conda packages and pip wheels are present in the offline repository.
+- [ ] External DB2, Oracle and SQL Server client/driver prerequisites are documented and staged where required.
 - [ ] Installation requires no public package index or remote Conda channel.
 - [ ] Environment creation succeeds on a clean offline test machine.
 - [ ] `python -m pip check` and import tests pass.
-- [ ] DB2/ODBC/GPU integration tests pass where applicable.
+- [ ] DB2/Oracle/ODBC/GPU integration tests pass where applicable.
 - [ ] Package manifest and checksums are retained with the release.
