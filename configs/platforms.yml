@@ -1,0 +1,4 @@
+platforms:
+  - win-64
+  - linux-64
+# Add other targets only when they are actively supported and tested.
