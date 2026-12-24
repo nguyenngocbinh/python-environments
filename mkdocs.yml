@@ -1,0 +1,46 @@
+site_name: Python Environments
+site_description: Reproducible, offline-ready Python environment management
+site_url: https://nguyenngocbinh.github.io/python-environments/
+repo_url: https://github.com/nguyenngocbinh/python-environments
+repo_name: nguyenngocbinh/python-environments
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+nav:
+  - Overview: index.md
+  - Environments: environments.md
+  - Usage: usage.md
+  - Offline deployment: offline.md
+  - Package policy: policy.md
+  - Troubleshooting: troubleshooting.md
+  - Contributing: contributing.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
