@@ -1,0 +1,18 @@
+name: env_dev
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - fastapi
+  - uvicorn
+  - pydantic
+  - requests
+  - httpx
+  - pytest
+  - ruff
+  - mypy
+  - pre-commit
+  - pyyaml
+  - python-dotenv
+  - jupyterlab
+  - ipykernel
