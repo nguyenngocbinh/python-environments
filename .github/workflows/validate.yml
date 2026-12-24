@@ -1,0 +1,50 @@
+name: Validate environment definitions
+
+on:
+  pull_request:
+    paths:
+      - "environments/**"
+      - "configs/**"
+      - ".github/workflows/validate.yml"
+  push:
+    branches: [main]
+    paths:
+      - "environments/**"
+      - "configs/**"
+      - ".github/workflows/validate.yml"
+  workflow_dispatch:
+
+jobs:
+  yaml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator
+        run: pip install pyyaml
+      - name: Validate YAML and environment names
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+
+          for path in sorted(Path("environments").glob("*.yml")):
+              data = yaml.safe_load(path.read_text(encoding="utf-8"))
+              expected = path.stem
+              assert data.get("name") == expected, f"{path}: name must be {expected!r}"
+              assert isinstance(data.get("dependencies"), list), f"{path}: dependencies must be a list"
+              assert data.get("channels"), f"{path}: channels are required"
+              print(f"OK: {path}")
+          PY
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install mkdocs-material
+      - run: mkdocs build --strict
