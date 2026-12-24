@@ -1,0 +1,27 @@
+name: env_dl
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - tensorboard
+  - optuna
+  - jupyterlab
+  - ipykernel
+  - pip:
+      - torch
+      - torchvision
+      - torchaudio
+      - transformers
+      - sentence-transformers
+      - datasets
+      - accelerate
+      - lightning
+      - timm
+# Starter definition only. Select and pin a PyTorch build for the target OS,
+# Python ABI, NVIDIA driver and GPU. CPU and GPU lock files should be separate.
