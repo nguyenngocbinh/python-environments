@@ -11,7 +11,7 @@ A centralized, reproducible registry for Python environments used across data en
 | `env_data` | Data engineering, ETL, DB2/MSSQL connectivity, Parquet and analytics | [`environments/env_data.yml`](environments/env_data.yml) |
 | `env_risk` | Credit risk, IFRS 9, Basel IRB, econometrics and scorecards | [`environments/env_risk.yml`](environments/env_risk.yml) |
 | `env_ml` | Classical machine learning and model interpretation | [`environments/env_ml.yml`](environments/env_ml.yml) |
-| `env_dl` | PyTorch deep learning; CPU baseline, GPU profile maintained separately | [`environments/env_dl.yml`](environments/env_dl.yml) |
+| `env_dl` | PyTorch deep learning; validate CPU/GPU runtime separately | [`environments/env_dl.yml`](environments/env_dl.yml) |
 | `env_dev` | APIs, automation, testing and developer tooling | [`environments/env_dev.yml`](environments/env_dev.yml) |
 
 ## Quick start
@@ -28,14 +28,22 @@ Create another environment by replacing `env_data` with `env_risk`, `env_ml`, `e
 
 ## Documentation
 
-The full usage guide, offline deployment process, package policy and troubleshooting are published with [GitHub Pages](https://nguyenngocbinh.github.io/python-environments/).
+- **[Read the documentation website](https://nguyenngocbinh.github.io/python-environments/)**
+- [Installation and daily usage](docs/usage.md)
+- [Offline deployment](docs/offline.md)
+- [Environment catalog](docs/environments.md)
+- [Dependency policy](docs/policy.md)
+
+## GitHub Pages setup
+
+The repository includes a MkDocs Material site and a GitHub Actions deployment workflow. In repository Settings → Pages, set **Build and deployment → Source** to **GitHub Actions**. The workflow then builds and deploys the site on pushes affecting `docs/` or `mkdocs.yml`, and can also be run manually from Actions.
 
 ## Repository policy
 
 - Environment YAML files are human-maintained desired-state definitions.
-- Lock files are generated per target platform; do not assume Windows and Linux locks are interchangeable.
-- Offline package archives and installed environments are not committed to Git. Store them in an approved internal artifact/file repository and transfer them using the organization's approved process.
-- Validate native dependencies and drivers on the actual target OS. In particular, test `ibm_db`, DB2 client/runtime, ODBC drivers, PyArrow and GPU runtime on the destination server.
+- Lock files are generated per target platform; Windows and Linux locks are not interchangeable.
+- Offline package archives and installed environments are not committed to Git. Store them in an approved internal artifact/file repository.
+- Validate native dependencies and drivers on the actual target OS. Test `ibm_db`, DB2 client/runtime, ODBC drivers, PyArrow and GPU runtime on the destination server.
 - Do not store credentials, tokens, private connection strings or proprietary data in this repository.
 
 See [Contributing](docs/contributing.md) before changing environment definitions.
