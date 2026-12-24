@@ -1,30 +1,34 @@
 # 🐍 Python Environments
 
-### Một nhà, nhiều nghề. Mỗi project một môi trường. Không còn cảnh “máy em chạy mà”! 😅
+### Một bộ môi trường Python thống nhất cho Data, Risk, Machine Learning và Development.
 
-> Bộ sưu tập môi trường Python dùng chung cho Data, Risk, ML, Deep Learning và Dev. Chọn đúng môi trường, bật lên và làm việc.
+Quản lý môi trường tập trung, giảm xung đột thư viện và hỗ trợ triển khai nhất quán trên nhiều nền tảng — từ máy phát triển đến máy chủ nội bộ.
 
-[📚 Mở tài liệu hướng dẫn](https://nguyenngocbinh.github.io/python-environments/) · [🧰 Xem danh sách môi trường](docs/environments.md)
+**Nguyên tắc:** Conda-first · Platform-aware · Offline-ready
+
+[📚 Tài liệu hướng dẫn](https://nguyenngocbinh.github.io/python-environments/) · [🧭 Danh mục môi trường](docs/environments.md)
 
 ---
 
-## 🎒 Chọn “đồ nghề”
+## 🧰 Chọn môi trường phù hợp
 
-| | Môi trường | Dùng khi bạn muốn… |
+Mỗi môi trường được thiết kế cho một nhóm công việc cụ thể. Chọn đúng bộ công cụ để tránh tình trạng một môi trường phải “gánh” quá nhiều vai trò.
+
+| | Môi trường | Phạm vi sử dụng |
 |---|---|---|
-| 🏗️ | **[env_data](environments/env_data.yml)** | ETL, DB2, Oracle, SQL Server, Parquet, DuckDB, Pandas, Polars |
-| 🏦 | **[env_risk](environments/env_risk.yml)** | IFRS 9, Basel IRB, PD/LGD/EAD, econometrics, scorecard |
+| 🏗️ | **[env_data](environments/env_data.yml)** | Data Engineering, ETL, DB2, Oracle, SQL Server, Parquet, DuckDB, Pandas, Polars |
+| 🏦 | **[env_risk](environments/env_risk.yml)** | Credit Risk, IFRS 9, Basel IRB, PD/LGD/EAD, econometrics, scorecard |
 | 🤖 | **[env_ml](environments/env_ml.yml)** | Machine Learning, XGBoost, LightGBM, CatBoost, SHAP |
 | 🧠 | **[env_dl](environments/env_dl.yml)** | PyTorch, Deep Learning, GPU/CPU workloads |
 | 🛠️ | **[env_dev](environments/env_dev.yml)** | FastAPI, automation, testing, linting, API development |
 
-**Không biết chọn gì?** Làm dữ liệu thì bắt đầu với `env_data`; làm mô hình rủi ro thì `env_risk`. Đừng nhét tất cả vào một môi trường — Python không phải vali đi du lịch. 🧳
+<sub>💡 Gợi ý: xử lý dữ liệu bắt đầu với `env_data`; phát triển mô hình rủi ro bắt đầu với `env_risk`. Không cần cài mọi thư viện vào cùng một môi trường — mỗi công việc có một bộ công cụ riêng.</sub>
 
 ---
 
-## ⚡ Bắt đầu trong 3 dòng
+## ⚡ Khởi tạo nhanh
 
-Cài [Miniforge](https://github.com/conda-forge/miniforge), mở PowerShell tại thư mục repo rồi chạy:
+Cài đặt [Miniforge](https://github.com/conda-forge/miniforge), mở PowerShell tại thư mục repository và chạy:
 
 ```powershell
 conda env create -f environments/env_data.yml
@@ -32,36 +36,39 @@ conda activate env_data
 python -m ipykernel install --user --name env_data --display-name "Python (env_data)"
 ```
 
-Muốn dùng môi trường khác? Đổi `env_data` thành `env_risk`, `env_ml`, `env_dl` hoặc `env_dev`.
+Để khởi tạo môi trường khác, thay `env_data` bằng `env_risk`, `env_ml`, `env_dl` hoặc `env_dev`.
 
 ---
 
-## 🧭 Đi đường nào cho nhanh?
+## 🗺️ Tài liệu và hướng dẫn
 
-- 📖 [Hướng dẫn cài đặt và sử dụng](docs/usage.md)
-- 📴 [Cài đặt trên máy không có Internet](docs/offline.md)
-- 🧩 [Danh mục và chi tiết các môi trường](docs/environments.md)
-- 📏 [Quy ước quản lý package](docs/policy.md)
-- 🤝 [Cách đóng góp và cập nhật](docs/contributing.md)
-
----
-
-## 🧱 Luật chơi (đọc nhanh thôi!)
-
-- 🧾 YAML là bản khai báo môi trường; lock file phải tạo riêng theo hệ điều hành và nền tảng.
-- 🪟 Windows và 🐧 Linux không dùng chung lock file một cách mặc định.
-- 📦 Không commit package cache, wheelhouse hay thư mục môi trường vào Git. Hãy lưu artifact offline ở kho nội bộ được phê duyệt.
-- 🔌 Driver/native runtime (DB2, Oracle Client, ODBC, GPU...) phải được kiểm tra trên máy đích.
-- 🔐 Không đưa mật khẩu, token, connection string nhạy cảm hoặc dữ liệu nội bộ lên repo.
+| Tài liệu | Nội dung |
+|---|---|
+| 📖 [Installation & Usage](docs/usage.md) | Cài đặt, kích hoạt và sử dụng môi trường |
+| 📴 [Offline Deployment](docs/offline.md) | Chuẩn bị package và triển khai trên máy không có Internet |
+| 🧩 [Environment Catalog](docs/environments.md) | Thành phần và mục đích của từng môi trường |
+| 📏 [Package Policy](docs/policy.md) | Quy ước lựa chọn và quản lý dependency |
+| 🤝 [Contributing](docs/contributing.md) | Quy trình cập nhật và đóng góp |
 
 ---
 
-## 🚀 Dự án này hướng tới điều gì?
+## 🔒 Nguyên tắc quản lý
 
-**Conda-first · Platform-aware · Offline-ready**
-
-Ưu tiên Conda/Miniforge cho môi trường có thư viện native và triển khai offline. Có thể dùng `uv` cho project Python thuần riêng biệt — nhưng đừng để Conda và uv cùng quản lý một môi trường.
+- 🧾 **Environment YAML** là định nghĩa đầu vào; lock file cần được tạo và kiểm thử riêng cho từng hệ điều hành, kiến trúc và nền tảng.
+- 🖥️ **Windows và Linux** không mặc định dùng chung lock file.
+- 📦 **Package cache, wheelhouse và environment đã cài đặt** không đưa vào Git. Sử dụng kho artifact nội bộ được phê duyệt cho triển khai offline.
+- 🔌 **Native dependencies và driver** như DB2 client/runtime, Oracle Client, ODBC Driver và GPU runtime cần được xác nhận trên máy đích.
+- 🔐 **Thông tin nhạy cảm** như mật khẩu, token, connection string và dữ liệu nội bộ không được lưu trong repository.
 
 ---
 
-<sub>Made for fewer dependency conflicts and more actual work. ☕</sub>
+## 🎯 Định hướng kỹ thuật
+
+- **Conda-first:** ưu tiên Conda/Miniforge cho môi trường có thư viện native và yêu cầu triển khai offline.
+- **Platform-aware:** quản lý dependency theo hệ điều hành và nền tảng triển khai.
+- **Offline-ready:** hỗ trợ chuẩn bị package và triển khai trong mạng nội bộ.
+- **uv (optional):** có thể sử dụng cho project Python thuần độc lập; không dùng Conda và uv đồng thời để quản lý cùng một environment.
+
+---
+
+<sub>🧪 Ít xung đột dependency hơn, nhiều thời gian hơn cho công việc thực chất.</sub>
