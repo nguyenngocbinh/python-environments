@@ -1,0 +1,35 @@
+# Conda and Python
+.conda/
+.venv/
+env/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Keep binaries and package caches outside Git
+offline-repo/
+wheelhouse/
+pkgs/
+*.whl
+*.conda
+*.tar.bz2
+*.zip
+
+# Secrets and machine-specific files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
