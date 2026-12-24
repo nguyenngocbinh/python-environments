@@ -4,7 +4,11 @@ All starter definitions currently target Python 3.11. Package versions are resol
 
 ## env_data
 
-Data ingestion, transformation, database connectivity and file processing. Includes Pandas, Polars, NumPy, PyArrow, DuckDB, SQLAlchemy and ODBC connectivity. The `ibm_db` driver is installed through pip in this starter definition. Validate its wheel, DB2 client/runtime requirements and target-server compatibility before release.
+Data ingestion, transformation, database connectivity and file processing. Includes Pandas, Polars, NumPy, PyArrow, DuckDB, SQLAlchemy and database drivers for DB2, Oracle and SQL Server.
+
+- DB2: `ibm_db` (pip). Validate its wheel and DB2 client/runtime requirements on each target OS.
+- Oracle: `oracledb` (pip), the current Python driver. Thin mode connects without installing Oracle Client for supported connection features. Thick mode requires a separately installed Oracle Client / Instant Client that matches the Python process architecture and target OS. SQLAlchemy is already included and can use the `oracle+oracledb` dialect.
+- SQL Server: `pyodbc` (Conda). The Microsoft ODBC Driver is a separate machine-level prerequisite.
 
 [Environment definition](../environments/env_data.yml)
 
