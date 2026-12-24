@@ -1,0 +1,23 @@
+name: env_data
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pandas
+  - polars
+  - numpy
+  - pyarrow
+  - duckdb
+  - sqlalchemy
+  - pyodbc
+  - openpyxl
+  - xlsxwriter
+  - python-dotenv
+  - pyyaml
+  - tqdm
+  - loguru
+  - jupyterlab
+  - ipykernel
+  - pip:
+      - ibm_db
