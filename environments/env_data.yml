@@ -10,6 +10,7 @@ dependencies:
   - pyarrow
   - duckdb
   - sqlalchemy
+  - sqlglot
   - pyodbc
   - openpyxl
   - xlsxwriter
@@ -20,5 +21,14 @@ dependencies:
   - jupyterlab
   - ipykernel
   - pip:
+      # database drivers
       - ibm_db
+      - ibm_db_sa
       - oracledb
+      - PyAthena
+      # dbt (ibm-dbt-db2 requires dbt-core 1.11)
+      - dbt-core~=1.11.0
+      - ibm-dbt-db2
+      - dbt-sqlserver[pyodbc]~=1.11.0
+      - dbt-athena~=1.11.0
+      - dbt-duckdb
