@@ -1,0 +1,59 @@
+name: Build Windows Conda Environment
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment YAML to build'
+        required: true
+        default: 'environments/env_data.yml'
+  push:
+    paths:
+      - 'environments/env_data.yml'
+      - '.github/workflows/build-conda-environment.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Miniforge
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          activate-environment: env_data
+          environment-file: environments/env_data.yml
+          use-mamba: true
+          auto-activate: true
+
+      - name: Verify environment
+        shell: pwsh
+        run: |
+          conda info
+          python --version
+          python -m pip check
+          python -c "import pandas, polars, numpy, pyarrow, duckdb, sqlalchemy, sqlglot, pyodbc; print('Core imports OK')"
+          python -m pip freeze | Out-File -Encoding utf8 pip-freeze.txt
+
+      - name: Install conda-pack
+        shell: pwsh
+        run: conda install -n env_data -c conda-forge conda-pack -y
+
+      - name: Pack environment
+        shell: pwsh
+        run: conda-pack -n env_data -o env_data-win-64.tar.gz
+
+      - name: Upload packed environment
+        uses: actions/upload-artifact@v4
+        with:
+          name: env-data-windows-${{ github.sha }}
+          path: |
+            env_data-win-64.tar.gz
+            pip-freeze.txt
+          compression-level: 0
+          retention-days: 30
