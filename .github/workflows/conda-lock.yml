@@ -1,0 +1,66 @@
+name: Generate Conda Lockfiles
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'environments/env_data.yml'
+      - '.github/workflows/conda-lock.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: conda-lock-main
+  cancel-in-progress: false
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install conda-lock
+        run: python -m pip install --upgrade 'conda-lock>=3,<5'
+
+      - name: Generate Windows lock
+        run: >-
+          conda-lock lock
+          --file environments/env_data.yml
+          --platform win-64
+          --lockfile environments/env_data.win-64.conda-lock.yml
+
+      - name: Generate Linux lock
+        run: >-
+          conda-lock lock
+          --file environments/env_data.yml
+          --platform linux-64
+          --lockfile environments/env_data.linux-64.conda-lock.yml
+
+      - name: Validate generated lockfiles
+        run: |
+          test -s environments/env_data.win-64.conda-lock.yml
+          test -s environments/env_data.linux-64.conda-lock.yml
+          grep -q 'win-64' environments/env_data.win-64.conda-lock.yml
+          grep -q 'linux-64' environments/env_data.linux-64.conda-lock.yml
+
+      - name: Commit lockfiles
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add environments/env_data.win-64.conda-lock.yml environments/env_data.linux-64.conda-lock.yml
+          if git diff --cached --quiet; then
+            echo 'Lockfiles are already up to date.'
+          else
+            git commit -m 'build: update env_data platform lockfiles'
+            git push
+          fi
