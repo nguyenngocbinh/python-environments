@@ -58,6 +58,7 @@ python -m ipykernel install --user --name env_data --display-name "Python (env_d
 - 🖥️ **Windows và Linux** không mặc định dùng chung lock file.
 - 📦 **Package cache, wheelhouse và environment đã cài đặt** không đưa vào Git. Sử dụng kho artifact nội bộ được phê duyệt cho triển khai offline.
 - 🔌 **Native dependencies và driver** như DB2 client/runtime, Oracle Client, ODBC Driver và GPU runtime cần được xác nhận trên máy đích.
+- 🔐 **Quản lý mật khẩu:** các môi trường đều cài `keyring` để lưu thông tin xác thực trong credential store của hệ điều hành; không lưu mật khẩu, token hoặc connection string trong repository.
 - 🔐 **Thông tin nhạy cảm** như mật khẩu, token, connection string và dữ liệu nội bộ không được lưu trong repository.
 
 ---
