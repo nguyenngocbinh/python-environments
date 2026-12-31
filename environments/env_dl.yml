@@ -13,6 +13,7 @@ dependencies:
   - optuna
   - jupyterlab
   - ipykernel
+  - keyring
   - pip:
       - torch
       - torchvision
