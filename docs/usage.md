@@ -43,7 +43,47 @@ python -m pip check
 
 For database environments, test driver discovery and a real connection using approved credentials. Never commit credentials here.
 
-## 6. Export package information
+## 6. Secure password management with keyring
+
+All standard environments include `keyring` for storing and retrieving credentials through the operating system's credential store. Do not put passwords, API tokens or connection strings in source code, YAML files, notebooks, shell history or environment definitions.
+
+### Store a database password (PowerShell)
+
+Activate the environment, then store a password interactively. The password is prompted securely and is not included in the command line:
+
+```powershell
+conda activate env_data
+python -c "import getpass, keyring; keyring.set_password('TPBANK_DB2', 'my_user', getpass.getpass('Password: '))"
+```
+
+Retrieve it in Python when creating a database connection:
+
+```python
+import keyring
+
+db_password = keyring.get_password("TPBANK_DB2", "my_user")
+if db_password is None:
+    raise RuntimeError("No password is stored for TPBANK_DB2 / my_user")
+
+# Pass db_password to the database driver without logging it.
+```
+
+Use a stable service name (for example `TPBANK_DB2`, `TPBANK_MSSQL` or `ORACLE_PROD`) and a username as the account key. The same lookup must use the same service and username. The credential is stored in the current user's OS credential backend (for Windows, normally Windows Credential Manager); each Windows user account has its own credential store.
+
+### List and delete credentials
+
+```python
+import keyring
+
+# Remove a saved credential when it is no longer needed.
+keyring.delete_password("TPBANK_DB2", "my_user")
+```
+
+Keyring does not provide a safe general-purpose way to list all stored passwords. Keep a separate non-secret inventory of service names and usernames if needed.
+
+For headless Linux or servers, verify the configured keyring backend before using it. Do not silently fall back to plaintext storage. Use an approved secret manager or a deliberately configured OS-backed backend in unattended jobs.
+
+## 7. Export package information
 
 ```powershell
 conda env export -n env_data --from-history > environment-history.yml
