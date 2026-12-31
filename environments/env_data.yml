@@ -15,6 +15,7 @@ dependencies:
   - openpyxl
   - xlsxwriter
   - python-dotenv
+  - keyring
   - pyyaml
   - tqdm
   - loguru
