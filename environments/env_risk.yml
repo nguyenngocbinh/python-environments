@@ -18,3 +18,4 @@ dependencies:
   - plotly
   - jupyterlab
   - ipykernel
+  - keyring
