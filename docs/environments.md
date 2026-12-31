@@ -1,6 +1,6 @@
 # Environment catalog
 
-All starter definitions currently target Python 3.11. Package versions are resolved when creating a development environment; production and offline deployments must use reviewed, platform-specific locks.
+All starter definitions currently target Python 3.11 and include `keyring` for OS-backed credential storage. Package versions are resolved when creating a development environment; production and offline deployments must use reviewed, platform-specific locks.
 
 ## env_data
 
