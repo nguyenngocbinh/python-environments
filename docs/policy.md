@@ -28,6 +28,13 @@ uv is supported for independent pure-Python projects. It must not independently 
 
 Record tested OS, architecture, Python, Conda, package lock, DB2 client, ODBC driver and GPU driver combinations. Do not infer compatibility from installation on a different OS release.
 
+## Credential storage
+
+- Include `keyring` in every standard environment for application-level access to OS-backed credential stores.
+- Use OS credential backends (for example Windows Credential Manager) or an explicitly approved secret manager for unattended services.
+- Do not use plaintext keyring backends or silently fall back to them on headless systems.
+- Keep service identifiers and usernames in configuration; keep the corresponding secrets in the credential store.
+
 ## Security
 
 Never commit API keys, passwords, connection strings, private datasets, database extracts or internal certificates.
