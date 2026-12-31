@@ -14,5 +14,6 @@ dependencies:
   - pre-commit
   - pyyaml
   - python-dotenv
+  - keyring
   - jupyterlab
   - ipykernel
